@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { GoogleAnalytics } from '@next/third-parties/google'; // استيراد المكون الرسمي
+import { GoogleAnalytics } from '@next/third-parties/google';
+import { Analytics } from '@vercel/analytics/react'; // استيراد Vercel Analytics
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,11 +29,14 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {/* سيظهر المحتوى هنا */}
+        {/* محتوى الصفحة (page.tsx) سيظهر هنا */}
         {children}
+
+        {/* تتبع أداء الزوار عبر Vercel */}
+        <Analytics />
       </body>
 
-      {/* هذا المكون يقوم بإضافة كود التتبع الخاص بك G-N45V7XYMR5 بشكل احترافي */}
+      {/* تتبع إحصائيات جوجل */}
       <GoogleAnalytics gaId="G-N45V7XYMR5" />
     </html>
   );
